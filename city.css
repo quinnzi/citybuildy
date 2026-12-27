@@ -1,0 +1,31 @@
+*{
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+.road{
+	background-color: gray; width: 5rem; height: 12rem; cursor: pointer
+	position: absolute;
+}
+.bof{
+	background-color: rgb(25, 0, 248);
+	position: absolute;
+}
+.house{
+	background-color: skyblue;
+	position: absolute;
+}
+.building{
+	background-color: yellow; 
+	width: 12rem; 
+	height: 6rem;
+	position: absolute;
+	padding: 2rem;
+}
+#picker{
+	width: 30%;
+	background-color: lightgrey;
+	height: 50%;
+	position: fixed;
+
+}
