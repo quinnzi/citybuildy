@@ -25,7 +25,7 @@
   </div>
 
 
-    <div>
+    <div style="display: flex; flex-direction: row; justify-content: space-evenly; align-items: center;">
     <div class="road" onclick="populate('road')" draggable="true" style="position: static;"></div>
     <div class="building"  onclick="populate('building')" draggable="true" id="building" style="position: static;"></div>
     <div class="bof"  onclick="populate('bof')" draggable="true" style="position: static;"></div>
@@ -41,7 +41,8 @@
     <details>
         <summary>How to Use</summary>
         Click on one of the icons in the picker. 
-        The icon should appear in the city maker, and you can drag it where you want to drag it. Upon clicking on it in the city maker, you should get the option to
+        The icon should appear in the city maker, and you can drag it where you want to drag it. 
+        Upon clicking on it in the city maker, you should get the option to
          After you're done, you can save it, and it will save as a json file! :>. I don't 
     </details>
 </footer>
@@ -69,43 +70,50 @@ function populate(type){
           let prefix
           let uNumber 
           switch (type) {
-            case "road":
+            case 'road':
               defaultRoad++
               uNumber = defaultRoad
               prefix = "r"
               break;
-            case "building":
+
+            case 'building':
               defaultBuilding++
               prefix = "bu"
               uNumber = defaultBuilding
               break;
+
             case "house":
               defaultHouse++
               prefix = "h"
               uNumber = defaultHouse
               break;
+
             case "bof":
               defaultBOF++
               prefix = "w"
               uNumber = defaultBOF
               break;
+
             default:
               break;
           }
 
-          const tempEl = document.createElement('div')
-          tempEl.className = type
-          tempEl.id = "b" + defaultBuilding
+          const tempElement = document.createElement('div')
+          tempElement.className = type
+          tempElement.id = prefix + uNumber
           const template = co
 
-          template.name = prefix + defaultRoad
+          template.name = prefix + uNumber
           template.type = type
-          
+          template.height = tempElement.offsetHeight
+          template.width = tempElement.offsetWidth
+          console.log(tempElement.offsetHeight)
+          console.log(tempElement.offsetWidth)
           console.log(map)
-          map.push(building)
+          map.push(template)
 
-          document.getElementById('map').appendChild(bde)
-          dragElement(document.getElementById("b" + defaultBuilding))
+          document.getElementById('map').appendChild(tempElement)
+          dragElement(tempElement, template.name)
        
     }
 
@@ -117,14 +125,14 @@ function populate(type){
 function dragElement(elmnt, object) {
   var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
 
-    // otherwise, move the DIV from anywhere inside the DIV:
+    // otherwise, move the DIV from anywhere inside the DIVvvv:
     elmnt.onmousedown = dragMouseDown;
   
 
   function dragMouseDown(e) {
     e = e || window.event;
     e.preventDefault();
-    // get the mouse cursor position at startup:
+   
     pos3 = e.clientX;
     pos4 = e.clientY;
     
@@ -132,6 +140,16 @@ function dragElement(elmnt, object) {
     // call a function whenever the cursor moves:
     document.onmousemove = elementDrag;
   }
+ 
+  function finderFixerFunction(array, name, x, y){
+ for (const object of array) {
+   if(object.name === name){
+    object.x = x
+    object.y = y
+   }
+ }
+  }
+
 
   function elementDrag(e) {
     e = e || window.event;
@@ -149,6 +167,7 @@ function dragElement(elmnt, object) {
     console.log("position 3: " + pos3)
     console.log("position 4: " + pos4)
     
+    finderFixerFunction(map, object, pos3, pos4)
 
     // set the element's new position:
     elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
